@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Virtual Time Capsule - Generator</title>
+    <style>
+        /* reset + box-sizing to avoid horizontal scroll */
+        *,*::before,*::after{box-sizing:border-box}
+        html,body{height:100%;margin:0;padding:0}
+
+        body{
+            margin:0;
+            padding:0;
+            background-color:#0a0a0f;
+            color:#e0d9ff;
+            font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+        }
+
+        header{
+            background-color:#1a1a2e;
+            padding:15px 20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 8px rgba(128,0,255,0.18);
+            position:sticky;
+            top:0;
+            z-index:10;
+        }
+
+        .logo-title{display:flex;align-items:center;gap:10px}
+        .logo{width:40px;height:40px;border-radius:50%;box-shadow:0 0 8px #9d4edd}
+        nav a{color:#c5b8ff;margin:0 12px;text-decoration:none;font-size:16px}
+        nav a:hover{color:#fff}
+
+        main{
+            flex:1;
+            display:flex;
+            align-items:flex-start;
+            justify-content:center;
+            padding:48px 20px;
+        }
+
+        .card{
+            width:100%;
+            max-width:720px;
+            background:#171722;
+            border-radius:14px;
+            padding:28px;
+            box-shadow:0 8px 30px rgba(0,0,0,0.5);
+        }
+
+        h1{margin:0 0 18px 0;font-size:28px;color:#f3e9ff;text-align:center}
+        p.lead{color:#cfc7f8;margin:0 0 18px 0;text-align:center}
+
+        .generator-box{display:flex;flex-direction:column;gap:12px}
+        .generator-box label{
+            color:#c5b8ff;
+            font-size:16px;
+            margin-left:4px;
+            text-shadow:0 0 6px #9d4edd;
+        }
+
+        .input-wrapper{position:relative}
+
+        textarea#topic{
+            width:100%;
+            height:100px; /* fixed height */
+            padding:14px 44px 14px 14px; /* right padding for clear button */
+            border-radius:12px;
+            border:2px solid transparent;
+            background:linear-gradient(#1a1a2e,#1a1a2e) padding-box, linear-gradient(135deg,#9d4edd,#c77dff) border-box;
+            color:#e0d9ff;
+            font-size:15px;
+            line-height:1.4;
+            resize:none;
+            outline:none;
+            box-shadow:0 0 14px rgba(157,78,221,0.12);
+        }
+        textarea#topic:focus{box-shadow:0 0 28px rgba(157,78,221,0.28)}
+
+        /* clear button (X) */
+        button.clear-btn{
+            position:absolute;
+            top:10px;
+            right:10px;
+            width:34px;height:34px;
+            border-radius:8px;
+            border:none;
+            background:transparent;
+            color:#cfc7f8;
+            font-size:18px;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        button.clear-btn:hover{color:#ffffff}
+
+        /* controls row */
+        .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+        button.primary{
+            background:linear-gradient(90deg,#9d4edd,#c77dff);
+            border:none;
+            color:#fff;
+            padding:12px 22px;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:15px;
+            box-shadow:0 6px 18px rgba(157,78,221,0.18);
+        }
+        button.ghost{
+            background:#2a2f41;
+            color:#dcd6ff;
+            border:none;
+            padding:12px 18px;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:15px;
+        }
+        button.small{padding:8px 12px;font-size:14px;border-radius:8px}
+
+        #result{
+            margin-top:6px;
+            background:#141422;
+            border-radius:12px;
+            padding:18px;
+            color:#e9e2ff;
+            min-height:120px;
+            max-height:420px;
+            overflow:auto;
+            white-space:pre-wrap;
+            outline:none;
+        }
+
+        .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+        .stats{color:#bfb6ff;font-size:14px}
+
+        footer{background-color:#1a1a2e;text-align:center;padding:12px;color:#bdb2ff;font-size:13px;border-top:1px solid #2a2a40}
+
+        @media (max-width:520px){
+            .card{padding:18px}
+            h1{font-size:22px}
+            textarea#topic{height:90px}
+            #result{min-height:100px}
+            .row{justify-content:center}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-title">
+        <img src="vtc2.jpeg" alt="VTC" class="logo">
+        <h2 style="margin:0;color:#c5b8ff;font-size:18px">Virtual Time Capsule</h2>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="generator.html">Generator</a>
+        <a href="capsule.html">Capsule</a>
+        
+    </nav>
+</header>
+
+<main>
+    <div class="card" role="region" aria-label="Time capsule generator">
+        <h1>Letter to the future</h1>
+        <p class="lead">Describe your topic briefly - AI will suggest a ready letter with placeholders</p>
+
+        <div class="generator-box">
+            <label for="topic">Your topic</label>
+            <div class="input-wrapper">
+                <textarea id="topic" maxlength="200" placeholder="Example: Hello from the past"></textarea>
+                <button class="clear-btn" id="clearBtn" title="Clear input" aria-label="Clear input">✕</button>
+            </div>
+
+            <div class="row">
+                <button class="primary" id="generateBtn">Generate</button>
+                <button class="ghost small" id="copyBtn">Copy text</button>
+                <div style="flex:1"></div>
+                <div class="stats" id="inputStats">0 / 200 characters</div>
+            </div>
+
+            <div id="result" contenteditable="true" aria-label="Generated text"></div>
+
+            <div class="controls">
+                <div class="stats" id="resultStats">0 chars • 0 words</div>
+                <div style="flex:1"></div>
+                <button class="ghost small" id="resetResultBtn">Clear output</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    Created by Nuraiym & Nurdaulet & Azat & Arsen © 2025 Time Capsule. All rights reserved.
+</footer>
+
+<script>
+    // elements
+    const topic = document.getElementById('topic');
+    const inputStats = document.getElementById('inputStats');
+    const clearBtn = document.getElementById('clearBtn');
+    const genBtn = document.getElementById('generateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const result = document.getElementById('result');
+    const resultStats = document.getElementById('resultStats');
+    const resetResultBtn = document.getElementById('resetResultBtn');
+
+    // update input counter
+    function updateInputStats(){
+        const len = topic.value.length;
+        inputStats.textContent = `${len} / 200 characters`;
+    }
+    topic.addEventListener('input', updateInputStats);
+    updateInputStats();
+
+    // clear input
+    clearBtn.addEventListener('click', () => {
+        topic.value = '';
+        updateInputStats();
+        topic.focus();
+    });
+
+    // build placeholder letter - currently a local template
+    function buildPromptedText(idea){
+        return (
+            `Dear {name},
+
+I am writing to you from {city} about the topic: "${idea}". Right now I feel {feeling} and I hope that in {time_period} you will still remember this moment. I imagine my future like this: {short_goal}.
+
+Let this letter remind you who you were and what you wanted.
+
+With love,
+{name}`
+        );
+    }
+
+    // generate (replace with real API call later if needed)
+    genBtn.addEventListener('click', () => {
+        const val = topic.value.trim();
+        if(!val){
+            result.textContent = 'Please enter a topic to generate the letter.';
+            updateResultStats();
+            return;
+        }
+        result.textContent = 'Generating...';
+        // simulate short delay
+        setTimeout(()=>{
+            const text = buildPromptedText(val);
+            result.textContent = text;
+            updateResultStats();
+        }, 300);
+    });
+
+    // copy result
+    copyBtn.addEventListener('click', async () => {
+        try{
+            const text = result.innerText.trim();
+            if(!text) return;
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(()=> copyBtn.textContent = 'Copy text',1500);
+        }catch(e){
+            console.error(e);
+            copyBtn.textContent = 'Error';
+            setTimeout(()=> copyBtn.textContent = 'Copy text',1500);
+        }
+    });
+
+    // result stats
+    function updateResultStats(){
+        const txt = result.innerText || '';
+        const chars = txt.length;
+        const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+        resultStats.textContent = `${chars} chars • ${words} words`;
+    }
+    result.addEventListener('input', updateResultStats);
+    updateResultStats();
+
+    // clear output
+    resetResultBtn.addEventListener('click', () => {
+        result.textContent = '';
+        updateResultStats();
+    });
+
+    // handy shortcut: Ctrl+Enter to generate when typing in topic
+    topic.addEventListener('keydown', (e)=>{
+        if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){
+            genBtn.click();
+        }
+    });
+
+    // accessibility: prevent accidental form submission on Enter inside contenteditable
+    result.addEventListener('keydown', (e)=>{
+        if(e.key === 'Tab'){
+            e.preventDefault();
+            // insert two spaces for Tab
+            document.execCommand('insertText', false, '  ');
+        }
+    });
+</script>
+</body>
+</html>

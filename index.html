@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Time Capsule — Home</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0a0a0f;
+      color: #e0d9ff;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    header {
+      background-color: #1a1a2e;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(128, 0, 255, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    
+    }
+      
+    nav a {
+      color: #c5b8ff;
+      margin: 0 12px;
+      text-decoration: none;
+      font-size: 16px;
+      /* transition: color 0.3s; */
+    }
+
+    nav a:hover {
+      color:#fff;
+    }
+    
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #9d4edd;
+      margin: 0;
+    }
+    
+    .logo-title h2 {
+      color: #c5b8ff;
+      font-size: 18px;
+      margin: 0;
+  line-height: 1;
+    }
+
+    main {
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #c77dff;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 20px;
+      max-width: 600px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      text-shadow: 0 0 10px #9d4edd;
+    }
+
+    img {
+      width: 90%; 
+      max-width: 650px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      margin-bottom: 30px;
+    }
+
+    footer {
+      background-color: #1a1a2e;
+      text-align: center;
+      padding: 15px;
+      color: #bdb2ff;
+      font-size: 14px;
+      border-top: 1px solid #2a2a40;
+    }
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 32px;
+      }
+      p {
+        font-size: 16px;
+        padding: 0 10px;
+      }
+      main {
+        padding: 20px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+     <div class="logo-title">
+      <img src="vtc2.jpeg" alt="VTC Logo" class="logo">
+      <h2>Virtual Time Capsule</h2>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="generator.html">Generator</a>
+      <a href="capsule.html">Capsule</a>
+    </nav>
+  </header>
+
+  <main>
+    <img src="vtc.jpeg" alt="Time Capsule Animation"></img>
+    <p>Your words. Your legacy. Sealed in time.</p>
+
+  </main>
+
+  <footer>
+    Created by Nuraiym & Nurdaulet & Azat & Arsen © 2025 Time Capsule. All rights reserved.
+  </footer>
+
+</body>
+</html>
